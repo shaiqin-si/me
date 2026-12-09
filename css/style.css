@@ -481,9 +481,9 @@ main { position: relative; z-index: 1; }
 .poster.is-open { flex-grow: 4; cursor: auto; }
 .poster .scene { position: absolute; inset: 0 0 auto; width: 100%; height: calc(100% - var(--body)); transition: height 0.75s var(--ease); }
 .poster:not(.is-open) .scene { height: 170px; }
-/* The map keeps an even margin inside its poster; the other two drawings run edge to edge */
-.poster .scene-geo { inset: 34px 40px auto; width: calc(100% - 80px); height: calc(100% - var(--body) - 48px); }
-.poster:not(.is-open) .scene-geo { inset: 26px auto auto calc(50% - 150px); width: 300px; height: 130px; }
+/* The map and the query drawing keep an even margin inside their posters; the other two run edge to edge */
+.poster .scene-geo, .poster .scene-ask { inset: 34px 40px auto; width: calc(100% - 80px); height: calc(100% - var(--body) - 48px); }
+.poster:not(.is-open) .scene-geo, .poster:not(.is-open) .scene-ask { inset: 26px auto auto calc(50% - 150px); width: 300px; height: 130px; }
 .posters:not(.in-view) .scene * { animation-play-state: paused; }
 /* Closed: the whole poster is a button with the title on its spine */
 .poster .scene-vayu { overflow: visible; }
@@ -493,13 +493,16 @@ main { position: relative; z-index: 1; }
 .poster-tab:focus-visible { outline: 3px solid var(--pop); outline-offset: -8px; }
 .poster.is-open .poster-tab { pointer-events: none; }
 .poster.is-open .poster-tab span { opacity: 0; transition-delay: 0s; }
-.poster-body { position: absolute; left: 0; bottom: 0; z-index: 3; width: calc((100cqw - 20px) * 0.6667); min-height: var(--body); padding: 14px clamp(22px, 2.6cqw, 34px) 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px; align-items: end; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity 0.25s ease, transform 0.45s var(--ease), visibility 0s 0.25s; }
+.poster-body { position: absolute; left: 0; bottom: 0; z-index: 3; width: calc((100cqw - 30px) * 4 / 7); min-height: var(--body); padding: 14px clamp(22px, 2.6cqw, 34px) 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px; align-items: end; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity 0.25s ease, transform 0.45s var(--ease), visibility 0s 0.25s; }
 .poster.is-open .poster-body { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s ease 0.28s, transform 0.6s var(--ease) 0.28s, visibility 0s; }
 .poster-note { font-size: 14px; font-weight: 700; }
 .poster-title { font: 400 clamp(52px, 6.8cqw, 88px)/0.88 var(--display); letter-spacing: 0.005em; margin: 4px 0 8px; white-space: nowrap; }
 .poster-desc { max-width: 58ch; font-size: 15px; line-height: 1.55; opacity: 0.86; }
 .poster-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 14px; }
-@container (max-width: 1120px) { .posters > * { --body: 214px; } }
+@container (max-width: 1340px) {
+  .posters > * { --body: 308px; }
+  .poster-body { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
 .poster-btn { display: inline-flex; gap: 8px; padding: 13px 20px; background: var(--btn); color: var(--btn-text); font-size: 15px; font-weight: 700; line-height: 1; text-decoration: none; transition: transform var(--fast); }
 .poster-btn:hover { transform: translateY(-2px); }
 .poster-link { font-size: 15px; font-weight: 700; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
@@ -548,6 +551,10 @@ main { position: relative; z-index: 1; }
 .scene .sc-px { fill: currentColor; stroke: none; transform-box: fill-box; transform-origin: center; animation: sc-px 3.2s ease-in-out var(--d, 0s) infinite; }
 .scene .sc-px.on { fill: var(--pop); animation-name: sc-px-on; }
 .scene .sc-cursor { fill: var(--pop2); stroke: var(--ink); animation: sc-walk 4s ease-in-out infinite alternate; }
+.scene .sc-type { fill: currentColor; stroke: none; opacity: 0.8; transform-box: fill-box; transform-origin: left center; animation: sc-type 5.4s var(--ease) calc(var(--d, 0s) - 5.4s) infinite; }
+.scene .sc-type.key { fill: var(--pop); opacity: 1; }
+.scene .sc-bar { fill: var(--soft); transform-box: fill-box; transform-origin: 50% 100%; animation: sc-bar 5.4s var(--ease) calc(var(--d, 0s) - 5.4s) infinite; }
+.scene .sc-bar.top { fill: var(--pop); stroke: none; }
 .case:not(.in-view) .scene * { animation-play-state: paused; }
 @keyframes sc-plot { 0%, 12% { fill: transparent; } 24%, 80% { fill: var(--pop); } 92%, 100% { fill: transparent; } }
 @keyframes sc-scan { from { transform: translateY(96px); } to { transform: translateY(286px); } }
@@ -563,6 +570,8 @@ main { position: relative; z-index: 1; }
 @keyframes sc-bob { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
 @keyframes sc-spin { to { transform: rotate(360deg); } }
 @keyframes sc-px { 50% { transform: scale(2.1); opacity: 0.9; } }
+@keyframes sc-type { 0% { transform: scaleX(0); } 14%, 88% { transform: scaleX(1); } 96%, 100% { transform: scaleX(0); } }
+@keyframes sc-bar { 0% { transform: scaleY(0.1); } 18%, 86% { transform: scaleY(1); } 96%, 100% { transform: scaleY(0.1); } }
 @keyframes sc-px-on { 0%, 70%, 100% { transform: none; } 82% { transform: scale(0.35); } }
 
 /* projects.html */
@@ -575,7 +584,7 @@ main { position: relative; z-index: 1; }
 .case-art { position: relative; order: 2; min-height: 300px; }
 .case:nth-child(even) .case-art { order: 0; }
 .case-art .scene { position: absolute; inset: 0 0 auto; width: 100%; height: 66%; }
-.case-art .scene-geo { inset: 40px 40px auto; width: calc(100% - 80px); height: 58%; }
+.case-art .scene-geo, .case-art .scene-ask { inset: 40px 40px auto; width: calc(100% - 80px); height: 58%; }
 .case-photo { position: absolute; right: 32px; bottom: 32px; width: min(58%, 300px); aspect-ratio: 16 / 9; padding: 6px; background: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); transform: rotate(-2deg); transition: transform var(--smooth); }
 .case:nth-child(even) .case-photo { right: auto; left: 32px; transform: rotate(2deg); }
 .case-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
@@ -595,7 +604,9 @@ main { position: relative; z-index: 1; }
   .poster, .poster.is-open { flex: none; cursor: auto; display: flex; flex-direction: column; }
   .poster .scene, .poster:not(.is-open) .scene { position: static; height: auto; aspect-ratio: 16 / 10; opacity: 1; transform: none; }
   .poster .scene-geo, .poster:not(.is-open) .scene-geo, .case-art .scene-geo { width: calc(100% - 44px); margin: 24px 22px 14px; aspect-ratio: 574 / 306; }
+  .poster .scene-ask, .poster:not(.is-open) .scene-ask, .case-art .scene-ask { width: calc(100% - 44px); margin: 24px 22px 14px; aspect-ratio: 2 / 1; }
   .poster-tab { display: none; }
+  .posters > .poster:nth-child(n + 4) { display: none; }
   .poster-body, .poster.is-open .poster-body { position: static; width: auto; min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; opacity: 1; visibility: visible; transform: none; padding: 4px 22px 26px; }
   .poster-title { font-size: clamp(52px, 13vw, 84px); }
   .case { grid-template-columns: minmax(0, 1fr); }
