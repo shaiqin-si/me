@@ -138,6 +138,29 @@
     cases.forEach((c) => io.observe(c));
   }
 
+  /* ------------------------------------------------------------------ education panels */
+  function initEducation() {
+    const panels = Array.from(document.querySelectorAll('.edu-panel'));
+    if (!panels.length) return;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const wide = window.matchMedia('(min-width: 901px)');
+    let timer = 0;
+    const open = (panel) => {
+      panels.forEach((p) => {
+        const on = p === panel;
+        p.classList.toggle('is-open', on);
+        p.querySelector('.edu-head').setAttribute('aria-expanded', String(on));
+      });
+    };
+    panels.forEach((p) => {
+      p.addEventListener('click', () => { clearTimeout(timer); open(p); });
+      if (canHover) {
+        p.addEventListener('mouseenter', () => { if (wide.matches) { clearTimeout(timer); timer = setTimeout(() => open(p), 140); } });
+        p.addEventListener('mouseleave', () => clearTimeout(timer));
+      }
+    });
+  }
+
   /* ------------------------------------------------------------------ envelope */
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -390,6 +413,7 @@
     initAmbientCanvas();
     initContactForm(initMail());
     initPosters();
+    initEducation();
     initNav();
   });
 })();
